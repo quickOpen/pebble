@@ -1,7 +1,7 @@
-# DKM #
+# Berlin
 ## A generic C++11 k-means clustering implementation ##
 
-[![Build Status](https://github.com/genbattle/dkm/actions/workflows/dkm-ci.yml/badge.svg)](https://github.com/genbattle/dkm)
+[![Build Status](https://github.com/genbattle/Berlin/actions/workflows/Berlin-ci.yml/badge.svg)](https://github.com/genbattle/Berlin)
 
 This is a generic k-means clustering algorithm written in C++, intended to be used as a header-only library. Requires C++11.
 
@@ -9,7 +9,7 @@ The algorithm is based on [Lloyds Algorithm](https://en.wikipedia.org/wiki/Lloyd
 
 The library is located in the `include` directory and may be used under the terms of the MIT license (see LICENSE.md). The tests in the `src/test` directory are also licensed under the MIT license, except for `lest.hpp`, which has its own license (src/test/LICENSE_1_0.txt), the Boost Software License. The benchmarks located within the `bench` directory also fall under the MIT license. Benchmark data was obtained from the UCI Machine Learning Repository [here](https://archive.ics.uci.edu/ml/datasets/Iris) and the University of Eastern Finland [here](http://cs.joensuu.fi/sipu/datasets/).
 
-`dkm.hpp` contains the standard serial implementation which depends only on C++11 support. `dkm_parallel.hpp` contains the parallel implementation which relies on OpenMP for acceleration; make sure to add `-fopenmp` (for GCC), `-fopenmp=libiomp5` (for Clang) or equivalent to your compiler flags to enable OpenMP if you use this implementation.
+`Berlin.hpp` contains the standard serial implementation which depends only on C++11 support. `Berlin_parallel.hpp` contains the parallel implementation which relies on OpenMP for acceleration; make sure to add `-fopenmp` (for GCC), `-fopenmp=libiomp5` (for Clang) or equivalent to your compiler flags to enable OpenMP if you use this implementation.
 
 A simple benchmark can be found in the bench folder. An example of the current results on an Intel i5-4210U @ 1.7GHz:
 
@@ -18,31 +18,31 @@ A simple benchmark can be found in the bench folder. An example of the current r
 
 ## Dataset iris.data.csv ##
 ..............................
-DKM: 0.0425224ms
-DKM parallel: 0.0819724ms
+Berlin: 0.0425224ms
+Berlin parallel: 0.0819724ms
 OpenCV: 0.0532497ms
 
 ## Dataset s1.data.csv ##
 ..............................
-DKM: 7.19246ms
-DKM parallel: 4.95625ms
+Berlin: 7.19246ms
+Berlin parallel: 4.95625ms
 OpenCV: 4.56927ms
 
 ## Dataset birch3.data.csv ##
 ..............................
-DKM: 5747.78ms
-DKM parallel: 2985.93ms
+Berlin: 5747.78ms
+Berlin parallel: 2985.93ms
 OpenCV: 2367.55ms
 
 ## Dataset dim128.data.csv ##
 ....................
-DKM: 36.7438ms
-DKM parallel: 15.6721ms
+Berlin: 36.7438ms
+Berlin parallel: 15.6721ms
 OpenCV: ---
 
 ```
 
-DKM is at least as fast as OpenCV for small datasets (< 500 points) and can handle any amount of dimensions (OpenCV is limited to 1D/2D data). At larger data sizes the parallel DKM implementation is significantly faster, and only slightly slower than the OpenCV implementation (in my testing).
+Berlin is at least as fast as OpenCV for small datasets (< 500 points) and can handle any amount of dimensions (OpenCV is limited to 1D/2D data). At larger data sizes the parallel Berlin implementation is significantly faster, and only slightly slower than the OpenCV implementation (in my testing).
 
 ### Benchmark Data Sets ###
 
@@ -56,16 +56,16 @@ DKM is at least as fast as OpenCV for small datasets (< 500 points) and can hand
 
 ### Usage ###
 
-To use the DKM k-means implementation, simply include `include/dkm.hpp` and call `dkm::kmeans_lloyd()` with your data (`std::vector<std::array<>>`) and the number of cluster centers the algorithm should calculate for the data set. It is recommended that `float` or `double` are used for the input data types; with integer data types the algorithm may not converge.
+To use the Berlin k-means implementation, simply include `include/Berlin.hpp` and call `Berlin::kmeans_lloyd()` with your data (`std::vector<std::array<>>`) and the number of cluster centers the algorithm should calculate for the data set. It is recommended that `float` or `double` are used for the input data types; with integer data types the algorithm may not converge.
 
 Example:
 
 ```cpp
 std::vector<std::array<float, 2>> data{{1.f, 1.f}, {2.f, 2.f}, {1200.f, 1200.f}, {2.f, 2.f}};
-auto cluster_data = dkm::kmeans_lloyd(data, 2);
+auto cluster_data = Berlin::kmeans_lloyd(data, 2);
 ```
 
-The parallel implementation works in the same way, except the header to include is `include/dkm_parallel.hpp` and the function to call is `dkm::kmeans_lloyd_parallel()`.
+The parallel implementation works in the same way, except the header to include is `include/Berlin_parallel.hpp` and the function to call is `Berlin::kmeans_lloyd_parallel()`.
 
 The return value of the `kmeans_lloyd` function is a `std::tuple<std::vector<std::array<T, N>>, std::vector<uint32_t>>` where the first element of the tuple is the cluster centroids (means) and the second element is a vector of indices that correspond to each of the input data elements. The indices returned in the second element of the tuple are cluster labels that map each corresponding element of the input data to a centroid in the first element of the tuple.
 
@@ -85,7 +85,7 @@ We can see from the output that the means are at (1200, 1200) and (1.66667, 1.66
 
 ### Building (tests and benchmarks) ###
 
-For tests and benchmarks DKM uses a standard CMake out-of-tree build model.
+For tests and benchmarks Berlin uses a standard CMake out-of-tree build model.
 
 To make everything:
 
@@ -95,14 +95,14 @@ cd build
 cmake .. && make
 ```
 
-To build only the tests run `make dkm_tests` instead of `make`. To build only the benchmarks run `make dkm_bench`.
+To build only the tests run `make Berlin_tests` instead of `make`. To build only the benchmarks run `make Berlin_bench`.
 
-The tests can be run using the `make test` command or executing `./dkm_tests` in the build directory, and the benchmarks can likewise be run with `./dkm_bench`.
+The tests can be run using the `make test` command or executing `./Berlin_tests` in the build directory, and the benchmarks can likewise be run with `./Berlin_bench`.
 
 
 ### Compatability ###
 
-The following compilers are officially supported on Linux and tested via [Travis](https://travis-ci.org/genbattle/dkm):
+The following compilers are officially supported on Linux and tested via [Travis](https://travis-ci.org/genbattle/Berlin):
 
 - Clang 3.8
 - Clang 5.0
