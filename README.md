@@ -1,4 +1,4 @@
-# ConsoleCraftEngine
+# stashline
 ## A generic C++11 k-means clustering implementation ##
 
 [![Build Status](https://github.com/genbattle/Berlin/actions/workflows/Berlin-ci.yml/badge.svg)](https://github.com/genbattle/Berlin)
